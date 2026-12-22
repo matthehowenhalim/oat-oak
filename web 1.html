@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f0e4">
+<title>OAT & OAK — Coffee, made cozy.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#f7f0e4;
+  --paper:#fffaf1;
+  --oat:#e8dcc8;
+  --brown:#422719;
+  --brown2:#65432e;
+  --tan:#b88b61;
+  --muted:#8b7867;
+  --line:rgba(66,39,25,.17);
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+}
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:var(--sans);
+  font-size:14px;
+}
+a { color:inherit; text-decoration:none; }
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+
+.announcement {
+  background:var(--brown);
+  color:var(--cream);
+  text-align:center;
+  padding:10px 16px;
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.site-header {
+  height:88px;
+  padding:10px 6.5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:rgba(247,240,228,.94);
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(12px);
+}
+.brand,.footer-brand {
+  font-family:var(--serif);
+  font-size:25px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.brand span,.footer-brand span { color:var(--tan); }
+nav { display:flex; gap:38px; }
+nav a,.cart-button {
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+nav a { position:relative; }
+nav a:after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-7px;
+  width:0;
+  height:1px;
+  background:var(--brown);
+  transition:.25s;
+}
+nav a:hover:after { width:100%; }
+.cart-button {
+  border:1px solid var(--brown);
+  border-radius:30px;
+  background:transparent;
+  padding:11px 17px;
+}
+.cart-count {
+  display:inline-grid;
+  place-items:center;
+  background:var(--brown);
+  color:white;
+  border-radius:50%;
+  width:19px;
+  height:19px;
+  margin-left:7px;
+  font-size:10px;
+}
+.menu-toggle { display:none; }
+
+.hero {
+  min-height:620px;
+  padding:76px 10% 85px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8%;
+  align-items:center;
+  overflow:hidden;
+}
+.eyebrow {
+  font-size:9px;
+  letter-spacing:.2em;
+  font-weight:700;
+  color:var(--brown2);
+  margin:0 0 20px;
+}
+.hero h1 {
+  font:600 clamp(48px,6vw,82px)/1.05 var(--serif);
+  letter-spacing:-.055em;
+  margin:0 0 22px;
+}
+h1 em,h2 em,.quote-band em {
+  color:var(--tan);
+  font-weight:500;
+}
+.hero-text {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:390px;
+  font-size:13px;
+}
+.hero-actions {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  padding:15px 22px;
+  font-size:10px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  transition:.25s;
+}
+.button-dark { background:var(--brown); color:white; }
+.button-dark:hover {
+  background:var(--tan);
+  transform:translateY(-2px);
+}
+.text-link {
+  font-size:11px;
+  border-bottom:1px solid var(--tan);
+  padding-bottom:5px;
+}
+.hero-note {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:55px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:13px;
+  line-height:1.5;
+}
+.note-star { font-size:30px; color:var(--tan); }
+.hero-art { position:relative; }
+.hero-image-wrap {
+  height:470px;
+  overflow:hidden;
+  border-radius:48% 48% 3px 3px;
+}
+.hero-image-wrap img,.story-photo img,.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.hero-sticker {
+  position:absolute;
+  left:-35px;
+  top:55%;
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  background:var(--tan);
+  color:white;
+  display:grid;
+  place-content:center;
+  text-align:center;
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:.1em;
+  transform:rotate(-12deg);
+}
+.hero-caption {
+  text-align:right;
+  font-size:9px;
+  letter-spacing:.17em;
+  margin-top:15px;
+  color:var(--muted);
+}
+.ticker {
+  overflow:hidden;
+  background:var(--brown);
+  color:var(--cream);
+  padding:17px 0;
+  white-space:nowrap;
+  font-family:var(--serif);
+  font-size:16px;
+  letter-spacing:.12em;
+  text-align:center;
+}
+.section-pad { padding:105px 10%; }
+.story {
+  display:grid;
+  grid-template-columns:.45fr 1fr 1fr;
+  gap:6%;
+  align-items:center;
+}
+.story-mark {
+  width:115px;
+  height:115px;
+  border:1px solid var(--tan);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-family:var(--serif);
+  font-size:27px;
+  color:var(--tan);
+  transform:rotate(-10deg);
+}
+.story h2,.section-heading h2,.contact-section h2 {
+  font:600 clamp(34px,4vw,51px)/1.15 var(--serif);
+  letter-spacing:-.04em;
+  margin:0 0 22px;
+}
+.story-copy>p:not(.eyebrow),
+.contact-section>div:first-child>p:not(.eyebrow) {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:12px;
+  margin-bottom:25px;
+}
+.story-photo { height:390px; position:relative; }
+.photo-label {
+  position:absolute;
+  bottom:15px;
+  left:15px;
+  background:var(--paper);
+  padding:10px 13px;
+  font-size:9px;
+  letter-spacing:.12em;
+}
+.menu-section { background:var(--paper); }
+.section-heading {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:45px;
+}
+.section-heading h2 { margin-bottom:0; }
+.section-heading>p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.product-card {
+  background:white;
+  border:1px solid rgba(66,39,25,.08);
+}
+.product-image {
+  height:280px;
+  position:relative;
+  overflow:hidden;
+  background:var(--oat);
+}
+.product-image img { transition:transform .5s; }
+.product-card:hover .product-image img { transform:scale(1.05); }
+.product-tag {
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:var(--cream);
+  padding:8px 11px;
+  font-size:9px;
+  letter-spacing:.08em;
+}
+.product-info { padding:20px; }
+.product-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:start;
+}
+.product-top h3 {
+  font:600 19px var(--serif);
+  margin:0;
+}
+.price {
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.product-info>p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  min-height:38px;
+}
+.product-meta {
+  border-top:1px solid var(--line);
+  padding-top:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.product-meta>span { color:var(--muted); font-size:9px; }
+.add-button {
+  background:transparent;
+  border:1px solid var(--brown);
+  color:var(--brown);
+  padding:10px 13px;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  transition:.2s;
+}
+.add-button:hover { background:var(--brown); color:white; }
+
+.quote-band {
+  background:var(--oat);
+  padding:65px 10%;
+  text-align:center;
+  position:relative;
+}
+.quote-mark {
+  font:70px var(--serif);
+  color:var(--tan);
+  line-height:.8;
+}
+.quote-band p {
+  font:500 30px/1.35 var(--serif);
+  margin:10px 0;
+}
+.quote-doodle {
+  position:absolute;
+  right:15%;
+  top:25%;
+  font-size:40px;
+  color:var(--tan);
+}
+.contact-section {
+  display:grid;
+  grid-template-columns:1fr .8fr;
+  gap:10%;
+  align-items:center;
+}
+.contact-card {
+  background:var(--oat);
+  padding:38px;
+  text-align:center;
+}
+.contact-icon { font-size:30px; color:var(--tan); }
+.contact-card h3 {
+  font:600 27px var(--serif);
+  letter-spacing:.1em;
+  margin:0 0 12px;
+}
+.contact-card>p:not(.eyebrow) {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-bottom:23px;
+}
+.contact-card small {
+  display:block;
+  color:var(--muted);
+  margin-top:18px;
+  font-size:10px;
+}
+footer {
+  background:var(--brown);
+  color:var(--cream);
+  padding:28px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.footer-brand { font-size:19px; }
+footer p,footer>span { font-size:10px; color:#d9c9b6; }
+
+/* CART */
+.cart-overlay,.modal-overlay {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  visibility:hidden;
+  opacity:0;
+  transition:.3s;
+}
+.cart-overlay.open,.modal-overlay.open {
+  visibility:visible;
+  opacity:1;
+}
+.cart-backdrop,.modal-backdrop {
+  position:absolute;
+  inset:0;
+  background:rgba(30,20,13,.48);
+}
+.cart-drawer {
+  position:absolute;
+  right:0;
+  top:0;
+  width:min(440px,100%);
+  height:100%;
+  background:var(--paper);
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  transform:translateX(100%);
+  transition:.3s;
+}
+.cart-overlay.open .cart-drawer { transform:translateX(0); }
+.cart-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:20px;
+}
+.cart-head .eyebrow { margin-bottom:8px; }
+.cart-head h2 { font:600 28px var(--serif); margin:0; }
+.close-cart {
+  border:0;
+  background:transparent;
+  color:var(--brown);
+  font-size:30px;
+}
+.cart-items { flex:1; overflow-y:auto; padding:20px 0; }
+.empty-cart {
+  color:var(--muted);
+  text-align:center;
+  padding:45px 10px;
+  line-height:1.8;
+}
+.cart-item {
+  display:grid;
+  grid-template-columns:65px 1fr auto;
+  gap:13px;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+.cart-item img { width:65px; height:75px; object-fit:cover; }
+.cart-item h4 { font:600 15px var(--serif); margin:0 0 7px; }
+.cart-item small { color:var(--muted); font-size:10px; }
+.qty { display:flex; align-items:center; gap:12px; margin-top:10px; }
+.qty button {
+  width:23px;
+  height:23px;
+  border:1px solid var(--line);
+  background:transparent;
+}
+.qty span { font-size:11px; }
+.remove-item {
+  border:0;
+  background:transparent;
+  color:#9b6250;
+  font-size:10px;
+}
+.cart-bottom { border-top:1px solid var(--line); padding-top:20px; }
+.subtotal,.checkout-total {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.subtotal strong,.checkout-total strong { font-size:16px; }
+.cart-hint { color:var(--muted); font-size:10px; line-height:1.6; }
+.checkout-button { width:100%; }
+
+/* CHECKOUT */
+.modal-overlay {
+  display:grid;
+  place-items:center;
+  padding:20px;
+  overflow-y:auto;
+}
+.checkout-modal {
+  position:relative;
+  z-index:1;
+  width:min(540px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  background:var(--paper);
+  padding:40px;
+  transform:translateY(15px);
+  transition:.3s;
+}
+.modal-overlay.open .checkout-modal { transform:translateY(0); }
+.modal-close { position:absolute; top:15px; right:20px; }
+.checkout-modal h2 {
+  font:600 35px var(--serif);
+  margin:0 0 10px;
+}
+.modal-intro {
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:25px;
+}
+.checkout-modal form { display:grid; gap:15px; }
+.checkout-modal label {
+  display:grid;
+  gap:8px;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-weight:700;
+}
+.checkout-modal input,.checkout-modal textarea,.checkout-modal select {
+  width:100%;
+  border:1px solid var(--line);
+  background:#fffdf8;
+  padding:12px;
+  color:var(--brown);
+  outline:none;
+  font-size:11px;
+  letter-spacing:0;
+  text-transform:none;
+}
+.checkout-modal input:focus,
+.checkout-modal textarea:focus,
+.checkout-modal select:focus { border-color:var(--tan); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.optional {
+  font-weight:400;
+  color:var(--muted);
+  text-transform:none;
+}
+.checkout-total {
+  border-top:1px solid var(--line);
+  padding:17px 0 5px;
+  margin-top:5px;
+}
+
+@media(max-width:850px) {
+  .hero { padding:60px 7%; gap:5%; }
+  .section-pad { padding:75px 7%; }
+  .story { grid-template-columns:.35fr 1fr 1fr; gap:4%; }
+  .story-mark { width:85px; height:85px; font-size:20px; }
+  .product-image { height:220px; }
+  .product-grid { gap:14px; }
+}
+@media(max-width:650px) {
+  .site-header { height:72px; padding:7px 5%; }
+  .brand { font-size:21px; }
+  .menu-toggle {
+    display:block;
+    margin-left:auto;
+    margin-right:15px;
+    border:0;
+    background:none;
+    font-size:20px;
+    color:var(--brown);
+  }
+  nav {
+    display:none;
+    position:absolute;
+    top:71px;
+    left:0;
+    right:0;
+    background:var(--paper);
+    padding:22px 7%;
+    flex-direction:column;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+  }
+  nav.open { display:flex; }
+  .cart-button { padding:9px 12px; font-size:9px; }
+  .hero { grid-template-columns:1fr; padding:55px 7% 70px; gap:48px; }
+  .hero h1 { font-size:57px; }
+  .hero-note { margin-top:35px; }
+  .hero-image-wrap { height:360px; }
+  .hero-sticker { left:-10px; width:105px; height:105px; }
+  .story { grid-template-columns:1fr; gap:25px; }
+  .story-mark { display:none; }
+  .story-photo { height:300px; }
+  .section-heading { align-items:start; gap:15px; flex-direction:column; }
+  .section-heading>p { margin:0; }
+  .product-grid { grid-template-columns:1fr; gap:20px; }
+  .product-image { height:300px; }
+  .contact-section { grid-template-columns:1fr; gap:30px; }
+  .quote-doodle { right:7%; top:15%; }
+  footer { flex-wrap:wrap; gap:14px; padding:25px 7%; }
+  footer p { order:3; width:100%; margin:0; }
+  .checkout-modal { padding:32px 22px; }
+  .form-row { grid-template-columns:1fr; }
+  .cart-drawer { padding:24px; }
+}
+</style>
+</head>
+
+<body>
+<div class="announcement">A little comfort in every cup · Made with care</div>
+
+<header class="site-header">
+  <a class="brand" href="#home">OAT <span>&</span> OAK</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#story">Our Story</a>
+    <a href="#menu">The Menu</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="cart-button" id="openCart">
+    Bag <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="eyebrow">GOOD DAYS START HERE</p>
+      <h1>A softer kind<br>of <em>coffee break.</em></h1>
+      <p class="hero-text">
+        Thoughtfully crafted coffee, creamy oat goodness,
+        and little moments worth slowing down for.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-dark" href="#menu">Explore the menu ↗</a>
+        <a class="text-link" href="#story">Get to know us</a>
+      </div>
+      <div class="hero-note">
+        <span class="note-star">✳</span>
+        <span>Crafted with care,<br>made for you.</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-image-wrap">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1200&q=85" alt="Iced latte">
+      </div>
+      <div class="hero-sticker">A GOOD<br>MOOD IN<br>EVERY SIP ♡</div>
+      <div class="hero-caption">OAT & OAK / EST. WITH LOVE</div>
+    </div>
+  </section>
+
+  <section class="ticker">
+    GOOD COFFEE, GOOD COMPANY ✳ TAKE A LITTLE PAUSE ✳
+  </section>
+
+  <section class="story section-pad" id="story">
+    <div class="story-mark">O&O</div>
+    <div class="story-copy">
+      <p class="eyebrow">A NOTE FROM OUR LITTLE CORNER</p>
+      <h2>Simple ingredients.<br><em>Lovely little moments.</em></h2>
+      <p>
+        At OAT & OAK, we believe a cup of coffee can make
+        an ordinary day feel a little brighter. From rich
+        espresso to smooth, creamy oat notes, every drink
+        is made to bring a moment of comfort to your day.
+      </p>
+      <a class="text-link" href="#menu">Find your favourite ↗</a>
+    </div>
+    <div class="story-photo">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85" alt="Coffee being prepared">
+      <span class="photo-label">A LITTLE CUP OF JOY</span>
+    </div>
+  </section>
+
+  <section class="menu-section section-pad" id="menu">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">MADE TO BE YOUR NEW FAVOURITE</p>
+        <h2>Signature <em>sips.</em></h2>
+      </div>
+      <p>Three lovely ways to make<br>your day a little better.</p>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="quote-band">
+    <span class="quote-mark">“</span>
+    <p>Take a breath. Take a sip.<br><em>Enjoy the little things.</em></p>
+    <span class="quote-doodle">☼</span>
+  </section>
+
+  <section class="contact-section section-pad" id="contact">
+    <div>
+      <p class="eyebrow">LET'S KEEP IN TOUCH</p>
+      <h2>Have a little<br><em>coffee moment.</em></h2>
+      <p>
+        Questions, orders, or just want to say hello?
+        We'd love to hear from you.
+      </p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">✳</span>
+      <p class="eyebrow">COME SAY HELLO</p>
+      <h3>OAT & OAK</h3>
+      <p>Follow our coffee journey and send your order through WhatsApp.</p>
+      <a class="button button-dark" id="contactWhatsapp" href="#">Chat on WhatsApp ↗</a>
+      <small>Instagram: @oatandoak</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="#home" class="footer-brand">OAT <span>&</span> OAK</a>
+  <p>Crafted with care, made for you.</p>
+  <span>© <span id="year"></span> OAT & OAK</span>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+  <div class="cart-backdrop" id="closeCartBackdrop"></div>
+  <aside class="cart-drawer">
+    <div class="cart-head">
+      <div>
+        <p class="eyebrow">YOUR LITTLE SELECTION</p>
+        <h2>Your bag (<span id="drawerCount">0</span>)</h2>
+      </div>
+      <button class="close-cart" id="closeCart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">Your bag is waiting for something lovely. ☕</div>
+    </div>
+    <div class="cart-bottom">
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <strong id="subtotal">Rp0</strong>
+      </div>
+      <p class="cart-hint">Delivery fee, if any, can be confirmed via WhatsApp.</p>
+      <button class="button button-dark checkout-button" id="checkoutButton">
+        Continue to checkout ↗
+      </button>
+    </div>
+  </aside>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal" aria-hidden="true">
+  <div class="modal-backdrop" id="closeModalBackdrop"></div>
+  <section class="checkout-modal">
+    <button class="close-cart modal-close" id="closeModal">×</button>
+    <p class="eyebrow">ALMOST THERE</p>
+    <h2>Let's make it <em>yours.</em></h2>
+    <p class="modal-intro">Add your details and we'll prepare your order message.</p>
+
+    <form id="checkoutForm">
+      <label>Full name
+        <input name="name" required placeholder="Your name">
+      </label>
+      <label>WhatsApp number
+        <input name="phone" required type="tel" placeholder="08xxxxxxxxxx">
+      </label>
+      <label>Delivery address
+        <textarea name="address" rows="2" required placeholder="Your complete address"></textarea>
+      </label>
+      <div class="form-row">
+        <label>Order date
+          <input name="date" id="orderDate" type="date" required>
+        </label>
+        <label>Order type
+          <select name="orderType">
+            <option>Delivery</option>
+            <option>Pickup</option>
+          </select>
+        </label>
+      </div>
+      <label>Special notes <span class="optional">(optional)</span>
+        <textarea name="notes" rows="2" placeholder="Any requests?"></textarea>
+      </label>
+      <div class="checkout-total">
+        <span>Order total</span>
+        <strong id="checkoutTotal">Rp0</strong>
+      </div>
+      <button class="button button-dark checkout-button" type="submit">
+        Order via WhatsApp ↗
+      </button>
+    </form>
+  </section>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
